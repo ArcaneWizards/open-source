@@ -106,6 +106,8 @@
 }
 
 @utility sigil-control-button {
+  @apply font-outfit;
+
   background: none;
   border: none;
   border-top: 0 solid transparent;

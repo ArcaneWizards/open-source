@@ -401,8 +401,14 @@
 }
 
 @utility font-aladin {
-  font-family: 'Aladin', sans-serif;
+  font-family: 'SigilAladin', sans-serif;
   letter-spacing: 10%;
+}
+
+@utility font-outfit {
+  font-family: 'SigilOutfit', sans-serif;
+  /* The 1 is more prominent for this number variant */
+  font-variant-numeric: tabular-nums;
 }
 
 :root {
