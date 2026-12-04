@@ -1,5 +1,4 @@
 ---
-'@arcanewizards/sigil': patch
 '@arcanewizards/timecode-toolbox': patch
 ---
 
