@@ -93,6 +93,11 @@ body {
   user-select: none;
   /* TODO: fix arcane bg variable in @arcanejs */
   --arcane-page-bg: #1f1f1f;
+  @apply font-outfit;
+}
+
+input {
+  @apply font-outfit;
 }
 
 @utility writing-mode-vertical-rl {
