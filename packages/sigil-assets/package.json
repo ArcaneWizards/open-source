@@ -13,7 +13,8 @@
     ".": "./package.json",
     "./package.json": "./package.json",
     "./assets/aladin.woff": "./assets/Aladin/Aladin-Regular.woff",
-    "./assets/aladin.woff2": "./assets/Aladin/Aladin-Regular.woff2"
+    "./assets/aladin.woff2": "./assets/Aladin/Aladin-Regular.woff2",
+    "./assets/outfit.ttf": "./assets/Outfit/Outfit-VariableFont_wght.ttf"
   },
   "files": [
     "assets"

@@ -689,3 +689,11 @@
     @apply arcane-server-theme-dark;
   }
 }
+
+body {
+  @apply font-outfit;
+}
+
+input {
+  @apply font-outfit;
+}

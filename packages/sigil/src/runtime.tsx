@@ -30,6 +30,7 @@ export type SigilLogEventEmitter = EventEmitter<{
 export type SigilServerAssets = {
   'aladin.woff2': ToolkitStaticFileResolver;
   'aladin.woff': ToolkitStaticFileResolver;
+  'outfit.ttf': ToolkitStaticFileResolver;
 };
 
 export const getSigilServerAssets = (): SigilServerAssets => ({
@@ -44,6 +45,12 @@ export const getSigilServerAssets = (): SigilServerAssets => ({
       require.resolve('@arcanewizards/sigil-assets/assets/aladin.woff'),
     ),
     contentType: 'font/woff',
+  }),
+  'outfit.ttf': async () => ({
+    content: await readFile(
+      require.resolve('@arcanewizards/sigil-assets/assets/outfit.ttf'),
+    ),
+    contentType: 'font/ttx',
   }),
 });
 
@@ -237,9 +244,13 @@ export const runSigilApp = <
               src: url(${context.coreAssets.materialSymbolsOutlined}) format('woff2');
             }
             @font-face {
-              font-family: 'Aladin';
+              font-family: 'SigilAladin';
               font-style: normal;
               src: url(${context.assetUrls['aladin.woff2']}) format('woff2'), url(${context.assetUrls['aladin.woff']}) format('woff');
+            }
+            @font-face {
+              font-family: 'SigilOutfit';
+              src: url(${context.assetUrls['outfit.ttf']}) format('truetype-variations');
             }
           </style>
           ${
