@@ -1,5 +1,14 @@
 # @arcanewizards/timecode-toolbox
 
+## 0.5.6
+
+### Patch Changes
+
+- fd913c4: Start using the font Outfit. It's a slightly more stylized sans-serif font,
+  and it means text now appears consistently across all operating systems.
+
+  See: https://github.com/Outfitio/Outfit-Fonts
+
 ## 0.5.5
 
 ### Patch Changes

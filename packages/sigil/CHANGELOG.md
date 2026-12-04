@@ -1,5 +1,13 @@
 # @arcanewizards/sigil
 
+## 0.7.1
+
+### Patch Changes
+
+- fd913c4: Add Outfit font to resources and tailwind
+- Updated dependencies [fd913c4]
+  - @arcanewizards/sigil-assets@0.1.2
+
 ## 0.7.0
 
 ### Minor Changes
