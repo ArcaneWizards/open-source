@@ -31,6 +31,8 @@ export type SigilServerAssets = {
   'aladin.woff2': ToolkitStaticFileResolver;
   'aladin.woff': ToolkitStaticFileResolver;
   'outfit.ttf': ToolkitStaticFileResolver;
+  'google-sans-code.ttf': ToolkitStaticFileResolver;
+  'google-sans-code-italic.ttf': ToolkitStaticFileResolver;
 };
 
 export const getSigilServerAssets = (): SigilServerAssets => ({
@@ -49,6 +51,18 @@ export const getSigilServerAssets = (): SigilServerAssets => ({
   'outfit.ttf': async () => ({
     content: await readFile(
       require.resolve('@arcanewizards/sigil-assets/assets/outfit.ttf'),
+    ),
+    contentType: 'font/ttx',
+  }),
+  'google-sans-code.ttf': async () => ({
+    content: await readFile(
+      require.resolve('@arcanewizards/sigil-assets/assets/google-sans-code.ttf'),
+    ),
+    contentType: 'font/ttx',
+  }),
+  'google-sans-code-italic.ttf': async () => ({
+    content: await readFile(
+      require.resolve('@arcanewizards/sigil-assets/assets/google-sans-code-italic.ttf'),
     ),
     contentType: 'font/ttx',
   }),
@@ -251,6 +265,16 @@ export const runSigilApp = <
             @font-face {
               font-family: 'SigilOutfit';
               src: url(${context.assetUrls['outfit.ttf']}) format('truetype-variations');
+            }
+            @font-face {
+              font-family: 'SigilGoogleSansCode';
+              font-style: normal;
+              src: url(${context.assetUrls['google-sans-code.ttf']}) format('truetype-variations');
+            }
+            @font-face {
+              font-family: 'SigilGoogleSansCode';
+              font-style: italic;
+              src: url(${context.assetUrls['google-sans-code-italic.ttf']}) format('truetype-variations');
             }
           </style>
           ${

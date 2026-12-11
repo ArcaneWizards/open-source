@@ -14,7 +14,9 @@
     "./package.json": "./package.json",
     "./assets/aladin.woff": "./assets/Aladin/Aladin-Regular.woff",
     "./assets/aladin.woff2": "./assets/Aladin/Aladin-Regular.woff2",
-    "./assets/outfit.ttf": "./assets/Outfit/Outfit-VariableFont_wght.ttf"
+    "./assets/outfit.ttf": "./assets/Outfit/Outfit-VariableFont_wght.ttf",
+    "./assets/google-sans-code.ttf": "./assets/Google_Sans_Code/GoogleSansCode-VariableFont_MONO.ttf",
+    "./assets/google-sans-code-italic.ttf": "./assets/Google_Sans_Code/GoogleSansCode-Italic-VariableFont_MONO.ttf"
   },
   "files": [
     "assets"
