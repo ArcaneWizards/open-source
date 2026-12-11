@@ -127,8 +127,13 @@ export const STRINGS = {
       appPortLabel: 'Application Port',
       appInterfaceLabel: 'Application Interface',
       anyInterface: 'Any Interface',
+      localInterface: 'Automatic (Local)',
+      remoteAccessWarning:
+        'Warning: remote devices will be able to access the app',
       internalInterfaceUsed: (iface: string) =>
         `Note: The interface ${iface} is only accessible from this device, which means that other devices will not be able to connect to Timecode Toolbox.`,
+      appIfaceEnvOverride: (envIface: string) =>
+        `Note: The application interface is currently set to "${envIface}" via the IFACE environment variable, and cannot be configured here.`,
       appPortEnvOverride: (envPort: number) =>
         `Note: The application port is currently set to ${envPort} via the PORT environment variable, and cannot be configured here.`,
       defaultPort: (port: string) => `Default: (${port})`,

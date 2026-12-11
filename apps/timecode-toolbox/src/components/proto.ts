@@ -615,6 +615,11 @@ export type ToolboxRootComponent = BaseComponentProto<
      * this will be set to that value.
      */
     envPort: number | null;
+    /**
+     * If the IFACE environment variable is set,
+     * this will be set to that value.
+     */
+    envIface: string | null;
     defaultPort: ListenerConfig['port'];
   };
 };

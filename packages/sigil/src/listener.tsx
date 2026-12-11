@@ -2,11 +2,16 @@ import { Toolkit, ToolkitServerListener } from '@arcanejs/toolkit';
 import {
   getNetworkInterfaces,
   NetworkPortStatus,
+  NetworkTarget,
 } from '@arcanewizards/net-utils';
 import isEqual from 'lodash/isEqual';
 import { FC, useCallback, useEffect, useRef, useState } from 'react';
 import { useLogger } from './context';
-import { AllListenerConfig, ListenerConfig } from './shared/config';
+import {
+  AllListenerConfig,
+  APP_LISTENER_ANY_INTERFACE,
+  ListenerConfig,
+} from './shared/config';
 
 export type { AllListenerConfig, ListenerConfig };
 
@@ -89,48 +94,75 @@ export const AppListenerManager: FC<AppListenerManagerProps> = ({
         listenerLoop: for (const [key, config] of Object.entries(
           listenerConfig,
         )) {
-          const basePortInformation: Pick<
-            NetworkPortStatus,
-            'direction' | 'port' | 'target'
-          > = {
-            direction: 'input',
-            target: config.interface
-              ? {
+          // Determine which target to use
+
+          let target: NetworkTarget | null = null;
+          /**
+           * IP address or undefined to listen on all ports
+           */
+          let host: string | undefined;
+          if (!config.interface) {
+            findLocalInterface: for (const [key, iface] of Object.entries(
+              interfaces,
+            )) {
+              if (iface.internal) {
+                target = {
                   type: 'interface',
-                  interface: config.interface,
-                }
-              : {
-                  type: 'host',
-                  host: '0.0.0.0',
-                },
-            port: config.port,
-          };
+                  interface: key,
+                };
+                host = iface.address;
+                break findLocalInterface;
+              }
+            }
+            if (target === null) {
+              // Unable to continue
+              const error = new Error(
+                `Unable to find an appropriate loopback interface to listen on`,
+              );
+              logger.error(error);
+              listenerStateRef.current[key] = {
+                state: 'error',
+                config,
+                error: error.message,
+              };
+              continue listenerLoop;
+            }
+          } else if (config.interface === APP_LISTENER_ANY_INTERFACE) {
+            target = {
+              type: 'host',
+              host: '0.0.0.0',
+            };
+            host = undefined;
+          } else {
+            const iface = interfaces[config.interface];
+            target = {
+              type: 'interface',
+              interface: config.interface,
+            };
+            if (!iface) {
+              const error = new Error(
+                `Network interface ${config.interface} not found`,
+              );
+              appRegistration?.setConnection(key, {
+                direction: 'input',
+                target,
+                port: config.port,
+
+                status: 'error',
+                errors: [error.message],
+              });
+              logger.error(error);
+              listenerStateRef.current[key] = {
+                state: 'error',
+                config,
+                error: error.message,
+              };
+              continue listenerLoop;
+            }
+            host = iface.address;
+          }
 
           if (!listenerStateRef.current[key]) {
-            let host: string | undefined = undefined;
-
-            if (config.interface) {
-              const iface = interfaces[config.interface];
-              if (!iface) {
-                const error = new Error(
-                  `Network interface ${config.interface} not found`,
-                );
-                appRegistration?.setConnection(key, {
-                  ...basePortInformation,
-                  status: 'error',
-                  errors: [error.message],
-                });
-                logger.error(error);
-                listenerStateRef.current[key] = {
-                  state: 'error',
-                  config,
-                  error: error.message,
-                };
-                continue listenerLoop;
-              }
-              host = iface.address;
-            }
-
             listenerStateRef.current[key] = { state: 'connecting', config };
 
             const from =
@@ -166,7 +198,8 @@ export const AppListenerManager: FC<AppListenerManagerProps> = ({
                     ...resolvedConnectionDetails,
                   };
                   appRegistration?.setConnection(key, {
-                    ...basePortInformation,
+                    direction: 'input',
+                    target,
                     port,
                     status: 'active',
                   });
@@ -189,7 +222,9 @@ export const AppListenerManager: FC<AppListenerManagerProps> = ({
                     error: `${error}`,
                   };
                   appRegistration?.setConnection(key, {
-                    ...basePortInformation,
+                    direction: 'input',
+                    target,
+                    port: config.port,
                     status: 'error',
                     errors: [error.message],
                   });

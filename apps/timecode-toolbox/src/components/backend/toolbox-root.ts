@@ -86,6 +86,7 @@ const DEFAULT_PROPS: AppRootProps = {
   license: null,
   network: {
     envPort: null,
+    envIface: null,
     defaultPort: -1,
   },
 };

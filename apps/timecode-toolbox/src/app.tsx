@@ -181,17 +181,12 @@ export const App = ({
     [handlers],
   );
 
-  const appListenerConfig = useMemo(() => {
-    const baseConfig: ListenerConfig = {
-      port: data.appListener?.port ?? DEFAULT_PORT,
-      interface: data.appListener?.interface ?? undefined,
+  const appListenerConfig = useMemo((): ListenerConfig => {
+    return {
+      port: env.PORT ?? data.appListener?.port ?? DEFAULT_PORT,
+      interface: env.IFACE ?? data.appListener?.interface,
     };
-    if (env.PORT) {
-      // Just override the port, keeping the interface config as-is
-      baseConfig.port = env.PORT;
-    }
-    return baseConfig;
-  }, [env.PORT, data.appListener]);
+  }, [env.PORT, env.IFACE, data.appListener]);
 
   const [playerState, setPlayerState] =
     useState<PlayerState>(INITIAL_PLAYER_STATE);
@@ -491,6 +486,7 @@ export const App = ({
         license={data.agreedToEula.content}
         network={{
           envPort: env.PORT,
+          envIface: env.IFACE,
           defaultPort: DEFAULT_PORT,
         }}
         midi={midiInterface ?? undefined}
