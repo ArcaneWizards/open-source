@@ -1,5 +1,21 @@
 # @arcanewizards/timecode-toolbox
 
+## 0.5.6
+
+### Patch Changes
+
+- fd913c4: Start using the fonts Outfit & Google Sans Code.
+
+  They are both slightly more stylized sans-serif fonts,
+  and it means text now appears consistently across all operating systems.
+
+  See: https://github.com/Outfitio/Outfit-Fonts
+
+- 3d4d879: Adjust purple colors for more contrast
+
+  Adjust the colors used for the purple color theme to increase the contrast
+  for text and make it clearer.
+
 ## 0.5.5
 
 ### Patch Changes
