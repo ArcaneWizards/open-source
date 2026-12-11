@@ -8,14 +8,11 @@ import {
   useState,
 } from 'react';
 import {
-  GeneratorState,
-  InputState,
-  OutputState,
   TIMECODE_INSTANCE_ID,
-  TimecodeInstanceId,
   TimecodeToolboxComponentCalls,
   TimecodeToolboxDownloadAudioFile,
   ToolboxConfig,
+  ToolboxRootClearGeneratorAudioFilePath,
   ToolboxRootComponent,
   ToolboxRootConfigUpdate,
   ToolboxRootReleaseControl,
@@ -339,11 +336,7 @@ export const ToolboxRoot: FC<Props> = ({ info }) => {
 
   const updateInputState: RootAudioContextData['updateInputState'] =
     useCallback(
-      async (
-        inputUuid: string,
-        claim: boolean,
-        state: Omit<InputState, 'controlledBy'>,
-      ) => {
+      async (inputUuid, claim, state) => {
         if (!sendMessage) {
           throw new Error('No sendMessage function available');
         }
@@ -364,11 +357,7 @@ export const ToolboxRoot: FC<Props> = ({ info }) => {
 
   const updatePlayerState: RootAudioContextData['updatePlayerState'] =
     useCallback(
-      async (
-        generatorUuid: string,
-        claim: boolean,
-        state: Omit<GeneratorState, 'controlledBy'>,
-      ) => {
+      async (generatorUuid, claim, state) => {
         if (!sendMessage) {
           throw new Error('No sendMessage function available');
         }
@@ -389,11 +378,7 @@ export const ToolboxRoot: FC<Props> = ({ info }) => {
 
   const updateOutputState: RootAudioContextData['updateOutputState'] =
     useCallback(
-      async (
-        outputUuid: string,
-        claim: boolean,
-        state: Omit<OutputState, 'controlledBy'>,
-      ) => {
+      async (outputUuid, claim, state) => {
         if (!sendMessage) {
           throw new Error('No sendMessage function available');
         }
@@ -413,7 +398,7 @@ export const ToolboxRoot: FC<Props> = ({ info }) => {
     );
 
   const releaseControl: RootAudioContextData['releaseControl'] = useCallback(
-    async (id: TimecodeInstanceId, force: boolean = false) => {
+    async (id, force = false) => {
       if (!sendMessage) {
         throw new Error('No sendMessage function available');
       }
@@ -431,6 +416,25 @@ export const ToolboxRoot: FC<Props> = ({ info }) => {
     [sendMessage, info.key],
   );
 
+  const clearGeneratorAudioFilePath: RootAudioContextData['clearGeneratorAudioFilePath'] =
+    useCallback(
+      async (uuid) => {
+        if (!sendMessage) {
+          throw new Error('No sendMessage function available');
+        }
+
+        sendMessage?.<ToolboxRootClearGeneratorAudioFilePath>({
+          type: 'component-message',
+          namespace: 'timecode-toolbox',
+          component: 'toolbox-root',
+          componentKey: info.key,
+          action: 'clear-generator-audio-file-path',
+          uuid,
+        });
+      },
+      [sendMessage, info.key],
+    );
+
   const audioContextValue: RootAudioContextData = useMemo(
     () => ({
       downloadAudioFile,
@@ -438,6 +442,7 @@ export const ToolboxRoot: FC<Props> = ({ info }) => {
       updatePlayerState,
       updateOutputState,
       releaseControl,
+      clearGeneratorAudioFilePath,
     }),
     [
       downloadAudioFile,
@@ -445,6 +450,7 @@ export const ToolboxRoot: FC<Props> = ({ info }) => {
       updatePlayerState,
       updateOutputState,
       releaseControl,
+      clearGeneratorAudioFilePath,
     ],
   );
 

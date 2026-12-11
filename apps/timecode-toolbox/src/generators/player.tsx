@@ -11,7 +11,7 @@ import {
   GeneratorInstanceId,
   TimecodeMetadata,
 } from '../components/proto';
-import { ToolboxConfigData } from '../config';
+import { ToolboxConfigData, ToolboxTrustedFilePathData } from '../config';
 import { useDataFileData } from '@arcanejs/react-toolkit/data';
 import { parseFile } from 'music-metadata';
 import { useLogger } from '@arcanewizards/sigil';
@@ -130,11 +130,14 @@ const PlayerMetadataFetcher: FC<PlayerMetadataFetcherProps> = ({
   setPlayerState,
 }) => {
   const { generators } = useDataFileData(ToolboxConfigData);
+  const { generators: trustedFilePaths } = useDataFileData(
+    ToolboxTrustedFilePathData,
+  );
   const logger = useLogger();
 
   const filePath =
     generators[uuid]?.definition.type === 'player'
-      ? generators[uuid].definition.filePath
+      ? trustedFilePaths[uuid]
       : null;
 
   const updateMetadata = useCallback(

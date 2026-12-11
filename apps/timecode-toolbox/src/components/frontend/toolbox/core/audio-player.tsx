@@ -8,7 +8,6 @@ import {
   useState,
 } from 'react';
 import {
-  GeneratorConfig,
   GeneratorInstanceId,
   GeneratorPlayerDefinition,
   isPlaying,
@@ -18,9 +17,7 @@ import {
   TimecodePlayStateStopped,
   UniversalConfigWithDefinition,
 } from '../../../proto';
-import { useFileResolver } from '../hooks';
-import { ConfigContext, useApplicationHandlers } from '../context';
-import { SettingsProps } from '../types';
+import { useApplicationHandlers } from '../context';
 import { parseBuffer } from 'music-metadata';
 import {
   StageContext,
@@ -31,6 +28,7 @@ import {
   useBrowserContext,
 } from '@arcanewizards/sigil/frontend';
 import { AudioPlaybackContext, RootAudioContext } from './audio-context';
+import { TimecodeToolboxBrowserContext } from '../..';
 
 export type LoadFileCallback = (file: File | null) => void;
 
@@ -78,13 +76,19 @@ export const WithAudioPlayer: FC<WithAudioPlayerProps> = ({
   config,
   timecodeDisplay,
 }) => {
-  const { updateConfig } = useContext(ConfigContext);
-  const { downloadAudioFile, updatePlayerState, releaseControl } =
-    useContext(RootAudioContext);
-  const resolveFile = useFileResolver();
+  const {
+    downloadAudioFile,
+    updatePlayerState,
+    releaseControl,
+    clearGeneratorAudioFilePath,
+  } = useContext(RootAudioContext);
 
-  const { mediaSession, addCloseListener, removeCloseListener } =
-    useBrowserContext();
+  const {
+    mediaSession,
+    addCloseListener,
+    removeCloseListener,
+    saveGeneratorAudioFilePath,
+  } = useBrowserContext<TimecodeToolboxBrowserContext>();
 
   const { ctx, errors: audioContextErrors } = useContext(AudioPlaybackContext);
 
@@ -111,26 +115,6 @@ export const WithAudioPlayer: FC<WithAudioPlayerProps> = ({
       };
     }
   }, [playingAudio, addCloseListener, removeCloseListener]);
-
-  const updateSettings: SettingsProps<GeneratorConfig>['updateSettings'] =
-    useCallback(
-      (change) => {
-        updateConfig((current) => {
-          const existing = current.generators?.[uuid];
-          if (!existing) {
-            return current;
-          }
-          return {
-            ...current,
-            generators: {
-              ...current.generators,
-              [uuid]: change(existing),
-            },
-          };
-        });
-      },
-      [uuid, updateConfig],
-    );
 
   const loadAudioFile = useCallback(
     async (buffer: ArrayBuffer, autoplay: boolean) => {
@@ -159,37 +143,24 @@ export const WithAudioPlayer: FC<WithAudioPlayerProps> = ({
 
   const loadFile = useCallback(
     (file: File | null) => {
-      updateSettings((current) => {
-        if (current.definition.type !== 'player') {
-          return current;
-        }
-        if (!file) {
-          return {
-            ...current,
-            definition: {
-              ...current.definition,
-              filePath: null,
-            },
-          };
-        }
-        const resolvedFile = resolveFile(file);
-        if (resolvedFile.type === 'local') {
-          return {
-            ...current,
-            definition: {
-              ...current.definition,
-              filePath: resolvedFile.filePath,
-            },
-          };
-        } else {
-          // For non-local files, we need to read the file and load it into the player directly without relying on the file path in the config
-          readFile(file).then((buffer) => loadAudioFile(buffer, false));
-          // Leave the file path unchanged, as users may want to load it again later
-          return current;
-        }
-      });
+      if (saveGeneratorAudioFilePath && file) {
+        saveGeneratorAudioFilePath(uuid, file);
+        return;
+      }
+
+      if (!file) {
+        clearGeneratorAudioFilePath(uuid);
+        return;
+      }
+      // Remote access - Load the file for the current window only
+      readFile(file).then((buffer) => loadAudioFile(buffer, false));
     },
-    [resolveFile, updateSettings, loadAudioFile],
+    [
+      uuid,
+      loadAudioFile,
+      saveGeneratorAudioFilePath,
+      clearGeneratorAudioFilePath,
+    ],
   );
 
   const startPlayer = useCallback(
