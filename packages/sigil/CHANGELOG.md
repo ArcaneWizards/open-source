@@ -1,5 +1,18 @@
 # @arcanewizards/sigil
 
+## 0.7.1
+
+### Patch Changes
+
+- fd913c4: Add Outfit & Google Sans Code font to resources and tailwind
+- 3d4d879: Adjust purple colors for more contrast
+
+  Adjust the colors used for the purple color theme to increase the contrast
+  for text and make it clearer.
+
+- Updated dependencies [fd913c4]
+  - @arcanewizards/sigil-assets@0.1.2
+
 ## 0.7.0
 
 ### Minor Changes
