@@ -3,4 +3,4 @@
 '@arcanewizards/sigil': patch
 ---
 
-Add Outfit font to resources and tailwind
+Add Outfit & Google Sans Code font to resources and tailwind

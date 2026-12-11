@@ -411,6 +411,18 @@
   font-variant-numeric: tabular-nums;
 }
 
+@utility font-mono {
+  font-family:
+    'SigilGoogleSansCode',
+    'SF Mono',
+    SF Mono,
+    SF Mono Regular,
+    'Liberation Mono',
+    monospace;
+  /* The 1 is more prominent for this number variant */
+  font-variant-numeric: tabular-nums;
+}
+
 :root {
   --sigil-control-gap: 1px;
   --sigil-control-font-size: 0.7rem;
