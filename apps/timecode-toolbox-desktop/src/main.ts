@@ -26,6 +26,16 @@ import {
   type AppApi,
   urls,
 } from '@arcanewizards/timecode-toolbox';
+import {
+  IPC_CONFIRM_CLOSE,
+  IPC_MEDIA_ACTION,
+  IPC_MEDIA_UPDATE,
+  IPC_OPEN_DEV_TOOLS,
+  IPC_OPEN_URL,
+  IPC_OPEN_WINDOW,
+  IPC_SAVE_GENERATOR_AUDIO_FILE_PATH,
+  IPC_WINDOW_CLOSE,
+} from './constants';
 
 const logger = pino(
   {
@@ -58,7 +68,7 @@ const startMediaService = () => {
   }
 
   const handleAction = (action: MediaSessionAction) => {
-    activeMediaSessions[0]?.window.webContents.send('media-action', action);
+    activeMediaSessions[0]?.window.webContents.send(IPC_MEDIA_ACTION, action);
   };
 
   mediaService.startService();
@@ -204,7 +214,7 @@ const createWindow = (
   win.on('close', (e) => {
     if (activeWindow.shouldPreventClose) {
       // Run close handlers in the browser window and prevent immediately closing
-      win.webContents.send('window-close');
+      win.webContents.send(IPC_WINDOW_CLOSE);
       e.preventDefault();
     }
   });
@@ -215,6 +225,7 @@ const createWindow = (
 };
 
 let server: SigilAppInstance<AppApi> | null = null;
+let appApi: AppApi | null = null;
 let windowUrl: URL | null = null;
 
 const focusWindow = (win: BrowserWindow) => {
@@ -274,7 +285,7 @@ if (shouldStartApp) {
   app.whenReady().then(async () => {
     startMediaService();
 
-    ipcMain.on('media-update', (event, media: MediaMetadata) => {
+    ipcMain.on(IPC_MEDIA_UPDATE, (event, media: MediaMetadata) => {
       const win = BrowserWindow.fromWebContents(event.sender);
       if (!win) return;
       if (!media) {
@@ -284,11 +295,11 @@ if (shouldStartApp) {
       }
     });
 
-    ipcMain.on('open-url', (event, url: string) => {
+    ipcMain.on(IPC_OPEN_URL, (event, url: string) => {
       shell.openExternal(url);
     });
     ipcMain.on(
-      'open-window',
+      IPC_OPEN_WINDOW,
       (event, url: string, options: NewWindowOptions) => {
         if (options?.canUseExisting) {
           for (const win of BrowserWindow.getAllWindows()) {
@@ -304,7 +315,7 @@ if (shouldStartApp) {
         );
       },
     );
-    ipcMain.on('confirm-close', (event, message: string) => {
+    ipcMain.on(IPC_CONFIRM_CLOSE, (event, message: string) => {
       dialog
         .showMessageBox({
           type: 'warning',
@@ -326,22 +337,19 @@ if (shouldStartApp) {
         });
     });
 
-    ipcMain.handle('select-directory', async () => {
-      const result = await dialog.showOpenDialog({
-        properties: ['openDirectory', 'createDirectory'],
-      });
-      if (result.canceled || result.filePaths.length === 0) {
-        return null;
-      }
-      return result.filePaths[0];
-    });
-
-    ipcMain.handle('open-dev-tools', async () => {
+    ipcMain.handle(IPC_OPEN_DEV_TOOLS, async () => {
       // Open dev tools for every window
       BrowserWindow.getAllWindows().forEach((win) => {
         win.webContents.openDevTools({ mode: 'bottom' });
       });
     });
+
+    ipcMain.on(
+      IPC_SAVE_GENERATOR_AUDIO_FILE_PATH,
+      (_, args: { uuid: string; path: string }) => {
+        appApi?.saveGeneratorAudioFilePath(args);
+      },
+    );
 
     // Create a tray icon
     // TODO: Add color icons for windows and linux
@@ -421,7 +429,7 @@ if (shouldStartApp) {
 
     const dataDir = app.getPath('userData');
 
-    const arcane = runTimecodeToolboxServer({
+    server = runTimecodeToolboxServer({
       logger,
       appProps: {
         dataDirectory: dataDir,
@@ -432,11 +440,10 @@ if (shouldStartApp) {
       title: 'Timecode Toolbox Desktop',
       edition: 'desktop',
     });
-    server = arcane;
 
     let hasOpenedFirstWindow = false;
 
-    arcane.addEventListener('windowUrlChange', (u) => {
+    server.addEventListener('windowUrlChange', (u) => {
       windowUrl = u;
       if (!hasOpenedFirstWindow) {
         hasOpenedFirstWindow = true;
@@ -457,6 +464,10 @@ if (shouldStartApp) {
           // Ignore windows that don't have a valid URL
         }
       }
+    });
+
+    server.addEventListener('apiChange', (api) => {
+      appApi = api;
     });
   });
 

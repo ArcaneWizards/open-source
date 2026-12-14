@@ -227,10 +227,6 @@ const GENERATOR_CLOCK_DEFINITION = z.union([
 
 const GENERATOR_PLAYER_DEFINITION = z.object({
   type: z.literal('player'),
-  /**
-   * The last file to be loaded into the generator
-   */
-  filePath: z.string().nullable(),
   speed: z.number(),
   volume: z.number(),
 });
@@ -619,6 +615,11 @@ export type ToolboxRootComponent = BaseComponentProto<
      * this will be set to that value.
      */
     envPort: number | null;
+    /**
+     * If the IFACE environment variable is set,
+     * this will be set to that value.
+     */
+    envIface: string | null;
     defaultPort: ListenerConfig['port'];
   };
 };
@@ -716,6 +717,13 @@ export type ToolboxRootConfigUpdate = BaseClientComponentMessage<Namespace> & {
   diff: Diff<ToolboxConfig>;
 };
 
+export type ToolboxRootClearGeneratorAudioFilePath =
+  BaseClientComponentMessage<Namespace> & {
+    component: 'toolbox-root';
+    action: 'clear-generator-audio-file-path';
+    uuid: string;
+  };
+
 export type ToolboxLicenseGateAcceptLicense =
   BaseClientComponentMessage<Namespace> & {
     component: 'license-gate';
@@ -772,6 +780,7 @@ export type ToolboxRootReleaseControl =
 export type TimecodeToolboxComponentMessage =
   | ToolboxRootConfigUpdate
   | ToolboxLicenseGateAcceptLicense
+  | ToolboxRootClearGeneratorAudioFilePath
   | ToolboxRootUpdateInputState
   | ToolboxRootUpdatePlayerState
   | ToolboxRootUpdateOutputState

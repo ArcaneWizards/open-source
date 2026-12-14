@@ -2,6 +2,7 @@ import { Logger } from '@arcanejs/protocol/logging';
 
 export const getEnv = (logger: Logger) => {
   const PORT = (process.env.PORT && parseInt(process.env.PORT, 10)) || null;
+  const IFACE = process.env.IFACE || null;
 
   let API_BASE_URL: URL;
 
@@ -18,6 +19,7 @@ export const getEnv = (logger: Logger) => {
 
   return {
     PORT,
+    IFACE,
     API_BASE_URL,
   };
 };

@@ -56,6 +56,7 @@ export type Events = {
     force: boolean,
     connection: ToolkitConnection,
   ) => void;
+  clearGeneratorAudioFilePath: (uuid: string) => void;
 };
 
 export type AppRootProps = Pick<
@@ -70,6 +71,7 @@ export type AppRootProps = Pick<
   onUpdatePlayerState?: Events['updatePlayerState'];
   onUpdateOutputState?: Events['updateOutputState'];
   onReleaseControl?: Events['releaseControl'];
+  onClearGeneratorAudioFilePath?: Events['clearGeneratorAudioFilePath'];
 };
 
 const DEFAULT_PROPS: AppRootProps = {
@@ -84,6 +86,7 @@ const DEFAULT_PROPS: AppRootProps = {
   license: null,
   network: {
     envPort: null,
+    envIface: null,
     defaultPort: -1,
   },
 };
@@ -112,6 +115,7 @@ export class ToolboxRoot
             onUpdatePlayerState: 'updatePlayerState',
             onUpdateOutputState: 'updateOutputState',
             onReleaseControl: 'releaseControl',
+            onClearGeneratorAudioFilePath: 'clearGeneratorAudioFilePath',
           },
           oldProps,
           this.props,
@@ -158,6 +162,10 @@ export class ToolboxRoot
           message.force,
           connection,
         );
+      } else if (message.action === 'clear-generator-audio-file-path') {
+        this.events.emit('clearGeneratorAudioFilePath', message.uuid);
+      } else {
+        const _exhaustiveCheck: never = message.action;
       }
     }
   };

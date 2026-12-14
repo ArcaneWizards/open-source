@@ -12,7 +12,7 @@ import {
   useState,
 } from 'react';
 import { C } from './components/backend';
-import { ToolboxConfigData } from './config';
+import { ToolboxConfigData, ToolboxTrustedFilePathData } from './config';
 import path from 'node:path';
 import fs from 'node:fs/promises';
 import { useDataFileContext } from '@arcanejs/react-toolkit/data';
@@ -61,7 +61,9 @@ import { api } from '@arcanewizards/apis';
 
 const DEFAULT_PORT: ListenerConfig['port'] = { from: 4100, to: 4200 };
 
-export type AppApi = Record<never, never>;
+export type AppApi = {
+  saveGeneratorAudioFilePath: (args: { uuid: string; path: string }) => void;
+};
 
 export type TimecodeToolboxAppProps = {
   dataDirectory: string;
@@ -92,11 +94,15 @@ export const App = ({
   logEventEmitter,
   setWindowUrl,
   shutdownContext,
+  setAppApi,
 }: AppProps): ReactNode => {
   const env = useMemo(() => getEnv(logger), [logger]);
 
   const { data, error, updateData, resetData } =
     useDataFileContext(ToolboxConfigData);
+
+  const { data: trustedFilePathData, updateData: updateTrustedFilePathData } =
+    useDataFileContext(ToolboxTrustedFilePathData);
 
   useEffect(() => {
     if (error) {
@@ -122,6 +128,25 @@ export const App = ({
       updates,
     }));
   }, []);
+
+  useEffect(() => {
+    setAppApi({
+      saveGeneratorAudioFilePath: ({ uuid, path }) => {
+        logger.info(`Selected path ${path} for generator ${uuid}`);
+        updateTrustedFilePathData((current) => ({
+          ...current,
+          generators: {
+            ...current.generators,
+            [uuid]: path,
+          },
+        }));
+      },
+    });
+
+    return () => {
+      setAppApi(null);
+    };
+  }, [logger, setAppApi, updateTrustedFilePathData]);
 
   const [handlers, setHandlers] = useState<TimecodeHandlers>({ children: {} });
 
@@ -156,17 +181,12 @@ export const App = ({
     [handlers],
   );
 
-  const appListenerConfig = useMemo(() => {
-    const baseConfig: ListenerConfig = {
-      port: data.appListener?.port ?? DEFAULT_PORT,
-      interface: data.appListener?.interface ?? undefined,
+  const appListenerConfig = useMemo((): ListenerConfig => {
+    return {
+      port: env.PORT ?? data.appListener?.port ?? DEFAULT_PORT,
+      interface: env.IFACE ?? data.appListener?.interface,
     };
-    if (env.PORT) {
-      // Just override the port, keeping the interface config as-is
-      baseConfig.port = env.PORT;
-    }
-    return baseConfig;
-  }, [env.PORT, data.appListener]);
+  }, [env.PORT, env.IFACE, data.appListener]);
 
   const [playerState, setPlayerState] =
     useState<PlayerState>(INITIAL_PLAYER_STATE);
@@ -197,7 +217,10 @@ export const App = ({
       const errors: string[] = [];
 
       const ps = playerState.metadata[uuid];
-      if (ps?.path === config.definition.filePath) {
+      if (
+        trustedFilePathData.generators[uuid] &&
+        ps?.path === trustedFilePathData.generators[uuid]
+      ) {
         tcState = {
           ...tcState,
           state: 'unloaded',
@@ -227,7 +250,7 @@ export const App = ({
         ...playerStates,
       },
     };
-  }, [data.generators, state, playerState]);
+  }, [data.generators, trustedFilePathData.generators, state, playerState]);
 
   const downloadAudioFile: AppRootProps['onDownloadAudioFile'] = useCallback(
     ({ generatorUuid }: { generatorUuid: string }) => {
@@ -235,13 +258,14 @@ export const App = ({
       if (!config) {
         throw new Error(`Invalid generator id ${generatorUuid}`);
       }
-      if (config?.type !== 'player' || !config.filePath) {
+      const path = trustedFilePathData.generators[generatorUuid];
+      if (config?.type !== 'player' || !path) {
         throw new Error(
           `Generator ${generatorUuid} is not a player with a file configured`,
         );
       }
       return fs
-        .open(config.filePath, 'r')
+        .open(path, 'r')
         .then<ReturnType<CallDownloadResponse>>(async (fileHandle) => {
           const stream = fileHandle.createReadStream();
           return {
@@ -257,7 +281,7 @@ export const App = ({
           );
         });
     },
-    [data.generators],
+    [data.generators, trustedFilePathData.generators],
   );
 
   const sendNotification =
@@ -420,6 +444,19 @@ export const App = ({
     [],
   );
 
+  const onClearGeneratorAudioFilePath: AppRootProps['onClearGeneratorAudioFilePath'] =
+    useCallback(
+      (uuid: string) => {
+        updateTrustedFilePathData((current) => ({
+          ...current,
+          generators: Object.fromEntries(
+            Object.entries(current.generators).filter(([k]) => k !== uuid),
+          ),
+        }));
+      },
+      [updateTrustedFilePathData],
+    );
+
   const midiInterface = useMemo(() => {
     try {
       return midi(logger);
@@ -445,9 +482,11 @@ export const App = ({
         onUpdatePlayerState={updatePlayerState}
         onUpdateOutputState={updateOutputState}
         onReleaseControl={releaseControl}
+        onClearGeneratorAudioFilePath={onClearGeneratorAudioFilePath}
         license={data.agreedToEula.content}
         network={{
           envPort: env.PORT,
+          envIface: env.IFACE,
           defaultPort: DEFAULT_PORT,
         }}
         midi={midiInterface ?? undefined}
@@ -507,7 +546,11 @@ export const createApp = (props: AppProps): JSX.Element => {
       <ToolboxConfigData.Provider
         path={path.join(props.dataDirectory, 'config.json')}
       >
-        <App {...props} />
+        <ToolboxTrustedFilePathData.Provider
+          path={path.join(props.dataDirectory, 'file-paths.json')}
+        >
+          <App {...props} />
+        </ToolboxTrustedFilePathData.Provider>
       </ToolboxConfigData.Provider>
     </ConnectionsContextProvider>
   );

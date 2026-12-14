@@ -8,7 +8,14 @@ import { isTimecodeToolboxComponent, NAMESPACE } from '../proto';
 import { ToolboxRoot } from './toolbox/root';
 import { LicenseGate } from './toolbox/license';
 
-export type TimecodeToolboxBrowserContext = BaseBrowserContext;
+export type TimecodeToolboxBrowserContext = BaseBrowserContext & {
+  /**
+   * Resolve the given file to it's actual file path,
+   * and store it in the generator's state,
+   * so that it can be remembered.
+   */
+  saveGeneratorAudioFilePath: null | ((uuid: string, file: File) => void);
+};
 
 export const timecodeToolboxFrontendComponents =
   (): FrontendComponentRenderer => ({

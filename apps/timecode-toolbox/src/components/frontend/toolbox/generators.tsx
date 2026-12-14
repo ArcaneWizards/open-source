@@ -218,7 +218,6 @@ export const GeneratorSettingsDialog: FC<GeneratorSettingsDialogProps> = ({
         ? { type: 'clock', mode: 'manual', speed: 1 }
         : {
             type: generator,
-            filePath: null,
             speed: 1,
             volume: 1,
           },

@@ -52,6 +52,7 @@ export type RootAudioContextData = {
     state: Omit<OutputState, 'controlledBy'>,
   ) => void;
   releaseControl: (id: TimecodeInstanceId, force?: boolean) => void;
+  clearGeneratorAudioFilePath: (uuid: string) => void;
 };
 
 export const RootAudioContext = createContext<RootAudioContextData>({
@@ -68,6 +69,9 @@ export const RootAudioContext = createContext<RootAudioContextData>({
     throw new Error('RootAudioContext not initialized');
   },
   releaseControl: () => {
+    throw new Error('RootAudioContext not initialized');
+  },
+  clearGeneratorAudioFilePath: () => {
     throw new Error('RootAudioContext not initialized');
   },
 });

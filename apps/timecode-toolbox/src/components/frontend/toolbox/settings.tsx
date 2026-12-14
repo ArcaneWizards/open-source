@@ -28,7 +28,10 @@ import { STRINGS } from '../constants';
 import { ConfigContext, useApplicationState } from './context';
 import { useBrowserContext } from '@arcanewizards/sigil/frontend';
 import { ListenerConfig } from '@arcanewizards/sigil';
-import { portString } from '@arcanewizards/sigil/shared/config';
+import {
+  APP_LISTENER_ANY_INTERFACE,
+  portString,
+} from '@arcanewizards/sigil/shared/config';
 import { useNetworkInterfaces } from './hooks';
 
 type SettingsProps = {
@@ -39,7 +42,13 @@ const DATE_FORMATTER = new Intl.DateTimeFormat(undefined, {
   timeStyle: 'medium',
 });
 
-type InterfaceChoice = 'any' | `specific:${string}`;
+const INTERFACE_VALUE_ANY = 'any';
+const INTERFACE_VALUE_LOCAL = 'local';
+
+type InterfaceChoice =
+  | typeof INTERFACE_VALUE_ANY
+  | typeof INTERFACE_VALUE_LOCAL
+  | `specific:${string}`;
 
 const AppPortConfig: FC = () => {
   const { interfaces, refreshInterfaces } = useNetworkInterfaces();
@@ -53,11 +62,24 @@ const AppPortConfig: FC = () => {
     null,
   );
 
+  const remoteInterfaces = useMemo(
+    () =>
+      new Set([
+        INTERFACE_VALUE_ANY,
+        ...Object.entries(interfaces ?? {})
+          .filter(([_, i]) => !i.internal)
+          .map(([k]) => `specific:${k}`),
+      ]),
+    [interfaces],
+  );
+
   const iface: InterfaceChoice =
     nextInterface ??
     (config.appListener?.interface
-      ? `specific:${config.appListener?.interface}`
-      : 'any');
+      ? config.appListener?.interface === APP_LISTENER_ANY_INTERFACE
+        ? INTERFACE_VALUE_ANY
+        : `specific:${config.appListener?.interface}`
+      : INTERFACE_VALUE_LOCAL);
   const port = nextPort ?? config.appListener?.port;
   const currentPortString = !port
     ? ''
@@ -143,11 +165,13 @@ const AppPortConfig: FC = () => {
                 ? newPort.port
                 : current.appListener?.port,
           interface:
-            nextInterface === 'any'
+            nextInterface === INTERFACE_VALUE_LOCAL
               ? undefined
-              : nextInterface
-                ? nextInterface.replace('specific:', '')
-                : current.appListener?.interface,
+              : nextInterface === INTERFACE_VALUE_ANY
+                ? APP_LISTENER_ANY_INTERFACE
+                : nextInterface
+                  ? nextInterface.replace('specific:', '')
+                  : current.appListener?.interface,
         },
       };
       const nextUrl = new URL(window.location.href);
@@ -183,29 +207,54 @@ const AppPortConfig: FC = () => {
   return (
     <>
       <ControlLabel>{STRINGS.settings.network.appInterfaceLabel}</ControlLabel>
-      <ControlButtonGroup position="first" variant="standard">
-        <ControlButton
-          onClick={refreshInterfaces}
-          title="Refresh Interfaces"
-          variant="group"
-          className="grow-0!"
-          icon="refresh"
-        />
-        <ControlSelect<InterfaceChoice>
-          value={iface}
-          options={[
-            { label: STRINGS.settings.network.anyInterface, value: 'any' },
-            ...(!interfaces
-              ? []
-              : Object.values(interfaces).map((iface) => ({
-                  label: `${iface.name} (${iface.address})`,
-                  value: `specific:${iface.name}` satisfies InterfaceChoice,
-                }))),
-          ]}
-          onChange={setNextInterface}
-          variant="group"
-        />
-      </ControlButtonGroup>
+      {network.envIface ? (
+        <ControlDetails position="both">
+          {STRINGS.settings.network.appIfaceEnvOverride(network.envIface)}
+        </ControlDetails>
+      ) : (
+        <>
+          <ControlButtonGroup position="first" variant="standard">
+            <ControlButton
+              onClick={refreshInterfaces}
+              title="Refresh Interfaces"
+              variant="group"
+              className="grow-0!"
+              icon="refresh"
+            />
+            <ControlSelect<InterfaceChoice>
+              value={iface}
+              options={[
+                {
+                  label: STRINGS.settings.network.anyInterface,
+                  value: INTERFACE_VALUE_ANY,
+                },
+                {
+                  label: STRINGS.settings.network.localInterface,
+                  value: INTERFACE_VALUE_LOCAL,
+                },
+                ...(!interfaces
+                  ? []
+                  : Object.values(interfaces).map((iface) => ({
+                      label: `${iface.name} (${iface.address})`,
+                      value: `specific:${iface.name}` satisfies InterfaceChoice,
+                    }))),
+              ]}
+              onChange={setNextInterface}
+              variant="group"
+            />
+          </ControlButtonGroup>
+
+          {remoteInterfaces.has(iface) && (
+            <ControlDetails
+              position="second"
+              className="text-sigil-warning-foreground"
+            >
+              {STRINGS.settings.network.remoteAccessWarning}
+            </ControlDetails>
+          )}
+        </>
+      )}
+
       {iface && interfaces?.[iface]?.internal && (
         <ControlDetails
           position="second"
