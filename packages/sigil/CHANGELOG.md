@@ -1,5 +1,45 @@
 # @arcanewizards/sigil
 
+## 0.8.0
+
+### Minor Changes
+
+- 14d4ae1: [breaking]: Removal of `getPathForFile` & `selectDirectory`
+
+  The default convenience functions for interacting with local files when used in
+  electron windows encouraged architectures that could give rise to untrusted
+  search path vulnerabilities (CWE-426),
+  by allowing configuration changes to file paths to be driven via messages from
+  UI windows -> the server,
+  instead of requiring that these changes are made in a code-path that can't be
+  accessed from remote users accessing the `@arcanejs` UIs.
+
+  The recommended pattern from now is to extend `BaseBrowserContext` with
+  use-case specific functions to open file / directory selection dialogs,
+  that then interact directly with the server-side backend code to store these
+  values in a data structure that can't also be modified via the @arcanejs proto.
+
+- 14d4ae1: [breaking] - Listen to loopback interfaces by default
+
+  Rather than listening on host `0.0.0.0` by default when no custom config is
+  specified, listen to the first internal (loopback) interface found.
+
+  This is to decrease the severity & impact of any future vulnerabilities like
+  [GHSA-88v7-2chj-62c5](https://github.com/ArcaneWizards/open-source/security/advisories/GHSA-88v7-2chj-62c5).
+  Users will now need to explicitly specify when they want the application to
+  listen to network interfaces reachable by other devices.
+
+### Patch Changes
+
+- fd913c4: Add Outfit & Google Sans Code font to resources and tailwind
+- 3d4d879: Adjust purple colors for more contrast
+
+  Adjust the colors used for the purple color theme to increase the contrast
+  for text and make it clearer.
+
+- Updated dependencies [fd913c4]
+  - @arcanewizards/sigil-assets@0.1.2
+
 ## 0.7.0
 
 ### Minor Changes
