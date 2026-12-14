@@ -1,5 +1,52 @@
 # @arcanewizards/timecode-toolbox
 
+## 0.5.6
+
+### Patch Changes
+
+- 14d4ae1: Introduce the environment variable `IFACE`
+
+  The network interface used by the app can now be hard-coded / locked by
+  specifying this environment variable.
+
+  To allow connections from any interface,
+  the value `*` can be specified.
+
+  This differs from the usual environment variable `HOST` as you need to specify
+  the name of the network interface rather than the IP address of it.
+
+- fd913c4: Start using the fonts Outfit & Google Sans Code.
+
+  They are both slightly more stylized sans-serif fonts,
+  and it means text now appears consistently across all operating systems.
+
+  See: https://github.com/Outfitio/Outfit-Fonts
+
+- 14d4ae1: **Address High-Severity Security Vulnerability**
+
+  Devices running Timecode Toolbox (both Desktop & Server editions) with versions
+  older than this release are vulnerable to an attack that allows someone to
+  remotely download any file from that computer if they have direct network access
+  to the device, and timecode toolbox is configured to listen on any interface.
+
+  It's highly recommended that you update to this or a newer version if you are
+  actively using the app.
+
+- 14d4ae1: Disable Remote Access by default
+
+  The [Remote Access](https://arcanewizards.com/docs/timecode-toolbox/advanced/remote-access)
+  feature of Timecode Toolbox now requires users to manually specify a different interface.
+
+  This is to decrease the severity & impact of any future vulnerabilities like
+  [GHSA-88v7-2chj-62c5](https://github.com/ArcaneWizards/open-source/security/advisories/GHSA-88v7-2chj-62c5).
+  Users will now need to explicitly specify when they want this feature enabled
+  via the settings interface.
+
+- 3d4d879: Adjust purple colors for more contrast
+
+  Adjust the colors used for the purple color theme to increase the contrast
+  for text and make it clearer.
+
 ## 0.5.5
 
 ### Patch Changes
