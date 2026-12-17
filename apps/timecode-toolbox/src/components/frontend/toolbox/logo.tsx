@@ -61,49 +61,49 @@ export const TimecodeToolboxLogo: FC<SVGProps<SVGSVGElement>> = (props) => (
         <path
           fill="#da5f0b"
           stroke="#263238"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-          stroke-width="20"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          strokeWidth="20"
           d="M781.44 104.79H533.2l-8.39-20.81c-6.21-15.39-21.15-25.47-37.75-25.47h-105.2c-16.6 0-31.54 10.08-37.75 25.47l-8.39 20.81v.05h-62.45c0-.22-.22-.66-.22-.88-.44-20.01-.88-40.24-1.1-60.47-3.96-.88-15.18-3.52-28.15 1.32-11 3.96-17.59 10.99-20.23 14.29 2.64 11.66 5.06 23.31 7.7 34.75.22 3.74.44 7.47.87 10.99H87.48v-.05l17.57-19.83A222.7 222.7 0 0 1 271.69 10h325.54c63.71 0 124.37 27.28 166.64 74.96z"
         />
         <path
           fill="none"
           stroke="#263238"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-          stroke-width="20"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          strokeWidth="20"
           d="M781.44 104.79H533.2l-8.39-20.81c-6.21-15.39-21.15-25.47-37.75-25.47h-105.2c-16.6 0-31.54 10.08-37.75 25.47l-8.39 20.81v.05h-62.45c0-.22-.22-.66-.22-.88-.44-20.01-.88-40.24-1.1-60.47-3.96-.88-15.18-3.52-28.15 1.32-11 3.96-17.59 10.99-20.23 14.29 2.64 11.66 5.06 23.31 7.7 34.75.22 3.74.44 7.47.87 10.99H87.48v-.05l17.57-19.83A222.7 222.7 0 0 1 271.69 10h325.54c63.71 0 124.37 27.28 166.64 74.96z"
         />
         <path
           fill="#263238"
           stroke="#263238"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-          stroke-width="20"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          strokeWidth="20"
           d="m170.29 304.73-22.77-42.12-13.24-24.49-36.5-67.53h673.36l-40.19 74.36-18.14 33.55-11.99 22.18-3.24 5.99-.01.02-8.57 15.86-17.85 33.02-71.97 133.15H269.74l-49.5-91.57z"
         />
         <path
           fill="#ffe0b2"
           stroke="#263238"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-          stroke-width="20"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          strokeWidth="20"
           d="M700.82 561.99V247.92c-15.37-7.67-35.1-15.99-58.98-21.47-33.87-7.91-63.12-7.48-83.13-5.72-16.27 70.59-28.81 125.57-45.08 196.16v145.1z"
         />
         <path
           fill="#d4b6a3"
           stroke="#263238"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-          stroke-width="20"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          strokeWidth="20"
           d="M700.82 561.99V247.92c-15.37-7.67-35.1-15.99-58.98-21.47-33.87-7.91-63.12-7.48-83.13-5.72-16.27 70.59-28.81 125.57-45.08 196.16v145.1z"
         />
         <path
           fill="#da5f0b"
           stroke="#263238"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-          stroke-width="20"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          strokeWidth="20"
           d="m832.22 143.18-62.12 109.6c-1.15-.41-2.31-.8-3.48-1.18-12.22-3.98-24.32-6.14-35.67-6.65l40.19-74.36H297.46c-4.76-9.11-9.34-18.22-13.89-27.5-.51-1.01-1.01-2.04-1.51-3.06-.66-1.54-1.54-2.86-2.19-4.4-2.2-10.34-4.4-20.45-6.6-30.79h62.45v-.05l8.39-20.81c6.21-15.39 21.15-25.47 37.75-25.47h105.2c16.6 0 31.54 10.08 37.75 25.47l8.39 20.81h284.17l14.82 38.3z"
         />
         <path
@@ -113,9 +113,9 @@ export const TimecodeToolboxLogo: FC<SVGProps<SVGSVGElement>> = (props) => (
         <path
           fill="none"
           stroke="#263238"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-          stroke-width="20"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          strokeWidth="20"
           d="m832.22 143.18-62.12 109.6c-1.15-.41-2.31-.8-3.48-1.18-12.22-3.98-24.32-6.14-35.67-6.65l40.19-74.36H297.46c-4.76-9.11-9.34-18.22-13.89-27.5-.51-1.01-1.01-2.04-1.51-3.06-.66-1.54-1.54-2.86-2.19-4.4-2.2-10.34-4.4-20.45-6.6-30.79h62.45v-.05l8.39-20.81c6.21-15.39 21.15-25.47 37.75-25.47h105.2c16.6 0 31.54 10.08 37.75 25.47l8.39 20.81h284.17l14.82 38.3z"
         />
         <path
@@ -125,9 +125,9 @@ export const TimecodeToolboxLogo: FC<SVGProps<SVGSVGElement>> = (props) => (
         <path
           fill="#da5f0b"
           stroke="#263238"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-          stroke-width="20"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          strokeWidth="20"
           d="M858.85 533.65v63.11H10v-63.11l83.86-57.52c-.08 10.92.96 21.88 3.17 32.71l-13.69 9.18h685.55l15.12-35.71z"
         />
         <path
@@ -137,79 +137,79 @@ export const TimecodeToolboxLogo: FC<SVGProps<SVGSVGElement>> = (props) => (
         <path
           fill="none"
           stroke="#263238"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-          stroke-width="20"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          strokeWidth="20"
           d="M858.85 533.65v63.11H10v-63.11l83.86-57.52c-.08 10.92.96 21.88 3.17 32.71l-13.69 9.18h685.55l15.12-35.71z"
         />
         <path
           fill="#da5f0b"
           stroke="#263238"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-          stroke-width="20"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          strokeWidth="20"
           d="M106.364 804.79h656.2l5.24-28.03 33.23 28.03 17.22 14.52v41.34H50.674v-41.34l17.22-14.52 33.23-28.03zm-8.584-634.2 36.5 67.53c-10.11 4.01-21.58 10.06-33.07 17.82-.15.1-.3.2-.44.3L36.61 143.09l.09.1.04-.1 14.81-38.3 35.93.05h144.66c.44 7.92.88 15.84 1.54 23.53l5.94 11.66 1.59 3.06 14.25 27.5z"
         />
         <path
           fill="#e8d0c1"
           stroke="#263238"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-          stroke-width="20"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          strokeWidth="20"
           d="M496.702 270.4c-.03.57-.1 1.14-.19 1.7-.17 1.07-.44 2.12-.82 3.15l-21.61 59.46-4.68 12.85-.21.59c-.7 5.65-16.19 8.39-34.59 6.11-18.41-2.27-32.76-8.7-32.06-14.35l-1.46-14.2-6.5-62.96c-.27-2.63.07-5.25.93-7.64 1.75-4.92 5.67-8.89 10.95-10.18 9.98-2.44 24.84-2.94 41.16-.93l1.19.15c16.33 2.02 30.61 6.13 39.7 10.92 5.66 2.98 8.59 9.13 8.19 15.33"
         />
         <path
           fill="#ff8080"
           stroke="#263238"
-          stroke-miterlimit="10"
-          stroke-width="10"
+          strokeMiterlimit="10"
+          strokeWidth="10"
           d="M415.842 265.094a107 107 0 0 0 14.142 5.161c17.503 5.023 33.191 4.672 44.371 3.278"
         />
         <path
           fill="#da5f0b"
           stroke="#263238"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-          stroke-width="20"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          strokeWidth="20"
           d="M762.56 804.79h-656.2l-5.24-28.03-33.69-180h734.06l-33.69 180z"
         />
         <path
           fill="none"
           stroke="#263238"
-          stroke-miterlimit="10"
-          stroke-width="10"
+          strokeMiterlimit="10"
+          strokeWidth="10"
           d="M95.558 737.812h677.804M81.698 663.739h705.523"
         />
         <path
           fill="#da5f0b"
           stroke="#263238"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-          stroke-width="20"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          strokeWidth="20"
           d="M257.75 860.65 210.71 910h-85.27l-9.01-49.35zm352.95 0L657.74 910h85.27l9.01-49.35z"
         />
         <path
           fill="none"
           stroke="#263238"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-          stroke-width="20"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          strokeWidth="20"
           d="m94 476.03-.14.1m3.25 32.66-.08.05m688.46 9.18h-16.6"
         />
         <path
           fill="#e87e51"
           stroke="#263238"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-          stroke-width="10"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          strokeWidth="10"
           d="M697.043 769.49H171.804c0-13.012-10.548-23.56-23.56-23.56v-90.31c13.012 0 23.56-10.547 23.56-23.559h525.239c0 13.012 10.548 23.56 23.56 23.56v90.309c-13.012 0-23.56 10.548-23.56 23.56"
         />
         <path
           fill="#263238"
           stroke="#263238"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-          stroke-width="20"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          strokeWidth="20"
           d="M720.604 655.62v90.31c-1.31 0-2.6.11-3.86.32-5.33.87-10.05 3.54-13.54 7.36-3.82 4.19-6.16 9.76-6.16 15.88h-525.24c0-13.01-10.55-23.56-23.56-23.56v-90.31c13.01 0 23.56-10.55 23.56-23.56h525.24c0 5.95 2.21 11.4 5.86 15.54a23.5 23.5 0 0 0 17.7 8.02"
         />
         <path
@@ -219,64 +219,64 @@ export const TimecodeToolboxLogo: FC<SVGProps<SVGSVGElement>> = (props) => (
         <path
           fill="none"
           stroke="#fff"
-          stroke-miterlimit="10"
-          stroke-width="10"
+          strokeMiterlimit="10"
+          strokeWidth="10"
           d="M184.832 700.775h65.975m367.233 0h65.975"
         />
         <path
           fill="none"
           stroke="#263238"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-          stroke-width="20"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          strokeWidth="20"
           d="M297.48 323.09c-.01.08-.02.12-.02.12"
         />
         <path
           fill="#9575cd"
           stroke="#263238"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-          stroke-width="20"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          strokeWidth="20"
           d="M408.032 518.02H99.192q-1.215-4.575-2.16-9.18a157.8 157.8 0 0 1-3.17-32.71c0-.71.01-1.42.02-2.13.43-21.24 5.09-42.26 13.66-61.75l.02-.01-37.34-55.23c-3.91-5.78-.33-14.85 7.76-25.18l2.88-1.95.01.01.12.11 16.91 14.72c7.71-1.64 14.96-3.73 21.79-6.26 20.46-7.58 37.1-19.05 50.6-33.73 5.33-5.78 10.16-12.06 14.54-18.79l-7.41-21.33 2.63-1.78c9.96-2.9 18.13-3.47 23.05-.73 1.31.72 2.39 1.68 3.21 2.9l35.65 52.73.04-.03c18.74-1.49 37.53.36 55.48 5.39 28.38 7.94 54.65 23.83 75.26 46.97v.01c4.76 5.33 9.2 11.03 13.3 17.12 10.23 15.14 17.51 31.38 21.97 48.05 7.36 27.4 7.13 55.99.02 82.78"
         />
         <path
           fill="none"
           stroke="#263238"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-          stroke-width="20"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          strokeWidth="20"
           d="m258.45 342.12-16.49-24.39m-119.6 116.4-14.8-21.89"
         />
         <path
           fill="#e8d0c1"
           stroke="#263238"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-          stroke-width="20"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          strokeWidth="20"
           d="M184.832 285.94c-4.38 6.73-9.21 13.01-14.54 18.79-18 19.58-41.6 33.45-72.39 39.99l-17.03-14.83-.01-.01-11.83-10.36c-4.65-3.97-7.44-9.51-8.1-15.26-.63-5.57.73-11.34 4.34-16.04 7.64-9.95 20.11-21.52 35.5-31.98.14-.1.29-.2.44-.3 11.49-7.76 22.96-13.81 33.07-17.82 3.62-1.43 7.06-2.61 10.28-3.51 7.49-2.09 15.23.07 20.81 4.95 3.06 2.67 5.48 6.15 6.84 10.2l5.21 14.85z"
         />
         <path
           fill="none"
           stroke="#263238"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-          stroke-width="20"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          strokeWidth="20"
           d="M408.03 518.03v-.01"
         />
         <path
           fill="#e2c7b5"
           stroke="#263238"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-          stroke-width="20"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          strokeWidth="20"
           d="M830.95 292.99c-13.21-16.34-34.53-31.02-60.85-40.21-1.15-.41-2.31-.8-3.48-1.18-12.22-3.98-24.32-6.14-35.67-6.65-10.7-.48-20.74.5-29.59 2.82l-.53.15h-.01c-17.67 4.75-30.3 14.81-33.95 28.94l-16.96 65.51c6.59 4.71 13.69 9.13 21.24 13.2 9.26 5.02 19.19 9.51 29.67 13.34 2.64.98 5.33 1.9 8.04 2.79 29.61 9.64 58.94 11.58 82.8 6.83 24.33-4.83 43.36-16.69 51-34.74 6.68-15.78 1.84-34.05-11.71-50.8m-36.82 32.33c-3.63 9.65-13.4 16.14-26.18 18.88-12.65 2.72-28.35 1.8-44.24-3.37-8.3-2.7-16-6.18-22.89-10.21-3.02-1.76-5.88-3.64-8.57-5.6l5.32-18.33.01-.02 3.24-11.16 1.5-5.16c1.47-5.08 5.21-9.1 10.49-11.85 2.31-1.21 4.93-2.18 7.78-2.89 9.41-2.33 21.33-1.81 33.45 2.14 14.27 4.65 25.93 12.39 33.19 21.1 7.2 8.62 10.04 18.13 6.9 26.47"
         />
         <path
           fill="none"
           stroke="#263238"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-          stroke-width="20"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          strokeWidth="20"
           d="M666.87 276.86c-3.07 11.86 1.9 24.92 12.27 36.46 3.7 4.12 8.11 8.06 13.11 11.7m76.64 193.01v-.01M100.82 256.34l-.05-.1"
         />
         <path
@@ -286,17 +286,17 @@ export const TimecodeToolboxLogo: FC<SVGProps<SVGSVGElement>> = (props) => (
         <path
           fill="none"
           stroke="#263238"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-          stroke-width="20"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          strokeWidth="20"
           d="m97.78 170.59 36.5 67.53c-10.11 4.01-21.58 10.06-33.07 17.82-.15.1-.3.2-.44.3L36.61 143.09l.09.1.04-.1 14.81-38.3 35.93.05h144.66c.44 7.92.88 15.84 1.54 23.53l5.94 11.66 1.59 3.06 14.25 27.5zM767.8 776.76l-5.24 28.03h-656.2L67.43 596.76h734.06zm-661.44 28.03h656.2"
         />
         <path
           fill="#7c6253"
           stroke="#263238"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-          stroke-width="20"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          strokeWidth="20"
           d="m376.982 336.44-4.24 33.62c-12.66-14.21-27.44-25.68-43.55-34.26a158 158 0 0 0-31.71-12.71c.31-1.77 3.98-22.64 4.82-25.17l-34.97-53.44 2.42-21.99-10.78-30.12-3.51-21.78-15.84-30.56-5.94-11.66c-.66-7.69-1.1-15.61-1.54-23.53-.43-3.52-.65-7.25-.87-10.99-2.64-11.44-5.06-23.09-7.7-34.75 2.64-3.3 9.23-10.33 20.23-14.29 12.97-4.84 24.19-2.2 28.15-1.32.22 20.23.66 40.46 1.1 60.47 0 .22.22.66.22.88 2.2 10.34 4.4 20.45 6.6 30.79.65 1.54 1.53 2.86 2.19 4.4 5.06 10.33 10.12 20.45 15.4 30.56 2.2 4.84 4.62 9.46 7.03 14.3.88 15.39 1.98 30.79 2.86 46.18 9.68 7.48 19.36 14.95 29.03 22.43 1.98 5.94 3.96 11.88 5.72 17.81 6.82 9.9 13.63 19.58 20.45 29.25 4.81 12.04 9.63 23.85 14.43 35.88"
         />
         <path
@@ -306,16 +306,16 @@ export const TimecodeToolboxLogo: FC<SVGProps<SVGSVGElement>> = (props) => (
         <path
           fill="none"
           stroke="#263238"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-          stroke-width="20"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          strokeWidth="20"
           d="m490.45 395.61-4.89 39.59"
         />
         <path
           fill="none"
           stroke="#263238"
-          stroke-miterlimit="10"
-          stroke-width="10"
+          strokeMiterlimit="10"
+          strokeWidth="10"
           d="M417.424 452.725c1.851.463 3.702.694 5.553.925 16.425 2.082 33.082 1.157 46.27-3.007"
         />
         <path
@@ -325,9 +325,9 @@ export const TimecodeToolboxLogo: FC<SVGProps<SVGSVGElement>> = (props) => (
         <path
           fill="#ff8080"
           stroke="#263238"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-          stroke-width="20"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          strokeWidth="20"
           d="M538.881 505.72c-.44 4.18-1.32 8.34-2.2 12.3h-128.65c7.11-26.79 7.34-55.38-.02-82.78-4.46-16.67-11.74-32.91-21.97-48.05a159 159 0 0 0-13.3-17.12v-.01l2.03-16.07 2.21-17.55.19-1.47c.69-5.09 6.94-8.33 16.43-10.18l7.48.92 1.46 14.2c-.7 5.65 13.65 12.08 32.06 14.35 18.4 2.28 33.89-.46 34.59-6.11l4.89-13.44 8.67 1.07c8.68 4.03 14.01 8.73 13.39 13.79l-5.69 46.04c34.5 23.7 53.71 66.13 48.43 110.11"
         />
         <path
@@ -337,9 +337,9 @@ export const TimecodeToolboxLogo: FC<SVGProps<SVGSVGElement>> = (props) => (
         <path
           fill="none"
           stroke="#263238"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-          stroke-width="20"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          strokeWidth="20"
           d="M408.032 518.02H99.192q-1.215-4.575-2.16-9.18a157.8 157.8 0 0 1-3.17-32.71c0-.71.01-1.42.02-2.13.43-21.24 5.09-42.26 13.66-61.75l.02-.01-37.34-55.23c-3.91-5.78-.33-14.85 7.76-25.18l2.88-1.95.01.01 17.03 14.83c30.79-6.54 54.39-20.41 72.39-39.99 5.33-5.78 10.16-12.06 14.54-18.79l-7.41-21.33 2.63-1.78c9.96-2.9 18.13-3.47 23.05-.73 1.31.72 2.39 1.68 3.21 2.9l35.65 52.73.04-.03c18.74-1.49 37.53.36 55.48 5.39 28.38 7.94 54.65 23.83 75.26 46.97v.01c4.76 5.33 9.2 11.03 13.3 17.12 10.23 15.14 17.51 31.38 21.97 48.05 7.36 27.4 7.13 55.99.02 82.78"
         />
         <path
@@ -349,48 +349,48 @@ export const TimecodeToolboxLogo: FC<SVGProps<SVGSVGElement>> = (props) => (
         <path
           fill="none"
           stroke="#263238"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-          stroke-width="20"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          strokeWidth="20"
           d="M538.881 505.72c-.44 4.18-1.32 8.34-2.2 12.3h-128.65c7.11-26.79 7.34-55.38-.02-82.78-.35-1.32-.72-2.64-1.12-3.95-.21-.74-.44-1.48-.67-2.22-.03-.11-.07-.22-.11-.33-.23-.77-.48-1.53-.74-2.29-.17-.55-.36-1.11-.56-1.66-.29-.87-.59-1.73-.91-2.59-.19-.53-.38-1.06-.58-1.58-.21-.58-.43-1.16-.66-1.73-.49-1.26-.99-2.52-1.52-3.77-.26-.63-.53-1.27-.81-1.9-1.19-2.76-2.48-5.5-3.85-8.22-.35-.71-.71-1.42-1.09-2.12q-.165-.345-.36-.69c-.32-.62-.65-1.24-1-1.85-.17-.34-.35-.67-.54-1.01-.29-.53-.58-1.05-.89-1.57-.2-.36-.4-.71-.61-1.07-.39-.68-.79-1.36-1.21-2.04-.08-.15-.16-.29-.26-.44a74 74 0 0 0-1.37-2.22.6.6 0 0 0-.09-.15c-.97-1.56-1.98-3.11-3.02-4.65a159 159 0 0 0-13.3-17.12v-.01l2.03-16.07 2.21-17.55.19-1.47c.69-5.09 6.94-8.33 16.43-10.18l7.48.92 1.46 14.2c-.54 4.36 7.87 9.17 20.18 12.2 3.66.89 7.66 1.63 11.88 2.15 18.4 2.28 33.89-.46 34.59-6.11l4.89-13.44 8.67 1.07c8.68 4.03 14.01 8.73 13.39 13.79l-5.69 46.04c34.5 23.7 53.71 66.13 48.43 110.11"
         />
         <path
           fill="none"
           stroke="#263238"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-          stroke-width="20"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          strokeWidth="20"
           d="m376.982 336.44-4.24 33.62c-12.66-14.21-27.44-25.68-43.55-34.26a158 158 0 0 0-31.71-12.71c.31-1.77 3.98-22.64 4.82-25.17l-34.97-53.44 2.42-21.99-10.78-30.12-3.51-21.78-15.84-30.56-5.94-11.66c-.66-7.69-1.1-15.61-1.54-23.53-.43-3.52-.65-7.25-.87-10.99-2.64-11.44-5.06-23.09-7.7-34.75 2.64-3.3 9.23-10.33 20.23-14.29 12.97-4.84 24.19-2.2 28.15-1.32.22 20.23.66 40.46 1.1 60.47 0 .22.22.66.22.88 2.2 10.34 4.4 20.45 6.6 30.79.65 1.54 1.53 2.86 2.19 4.4 5.06 10.33 10.12 20.45 15.4 30.56 2.2 4.84 4.62 9.46 7.03 14.3.88 15.39 1.98 30.79 2.86 46.18 9.68 7.48 19.36 14.95 29.03 22.43 1.98 5.94 3.96 11.88 5.72 17.81 6.82 9.9 13.63 19.58 20.45 29.25 4.81 12.04 9.63 23.85 14.43 35.88m465.678 7.35-58.65 138.52-15.12 35.71H578.8l46.03-197.43c7.16 7.68 15.59 15.02 25.08 21.78 16.72 11.93 36.74 22.1 58.95 29.33 29.61 9.64 58.94 11.58 82.8 6.83 24.33-4.83 43.36-16.69 51-34.74"
         />
         <path
           fill="none"
           stroke="#263238"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-          stroke-width="20"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          strokeWidth="20"
           d="m842.661 343.79-58.65 138.52-12.93 30.53-2.19 5.18h-190.09l46.03-197.43c7.16 7.68 15.59 15.02 25.08 21.78 1.04.74 2.09 1.48 3.15 2.21 16.07 10.97 34.97 20.34 55.8 27.12 29.61 9.64 58.94 11.58 82.8 6.83 24.33-4.83 43.36-16.69 51-34.74"
         />
         <path
           fill="none"
           stroke="#263238"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-          stroke-width="20"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          strokeWidth="20"
           d="M794.13 325.32c-3.63 9.65-13.4 16.14-26.18 18.88-12.65 2.72-28.35 1.8-44.24-3.37-11.94-3.89-22.63-9.38-31.46-15.81l10.07-34.67c2.12-7.31 8.93-12.42 18.27-14.74 9.41-2.33 21.33-1.81 33.45 2.14 14.27 4.65 25.93 12.39 33.19 21.1 7.2 8.62 10.04 18.13 6.9 26.47"
         />
         <path
           fill="none"
           stroke="#263238"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-          stroke-width="20"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          strokeWidth="20"
           d="M830.954 292.99c-13.21-16.34-34.53-31.02-60.85-40.21-1.15-.41-2.31-.8-3.48-1.18-12.22-3.98-24.32-6.14-35.67-6.65-10.7-.48-20.74.5-29.59 2.82l-.53.15h-.01c-17.67 4.75-30.3 14.81-33.95 28.94l-16.96 65.51c6.59 4.71 13.69 9.13 21.24 13.2 9.26 5.02 19.19 9.51 29.67 13.34 2.64.98 5.33 1.9 8.04 2.79 29.61 9.64 58.94 11.58 82.8 6.83 24.33-4.83 43.36-16.69 51-34.74 6.68-15.78 1.84-34.05-11.71-50.8m-36.82 32.33c-3.63 9.65-13.4 16.14-26.18 18.88-12.65 2.72-28.35 1.8-44.24-3.37-8.3-2.7-16-6.18-22.89-10.21-3.02-1.76-5.88-3.64-8.57-5.6l5.32-18.33.01-.02 3.24-11.16 1.5-5.16c1.47-5.08 5.21-9.1 10.49-11.85 2.31-1.21 4.93-2.18 7.78-2.89 9.41-2.33 21.33-1.81 33.45 2.14 14.27 4.65 25.93 12.39 33.19 21.1 7.2 8.62 10.04 18.13 6.9 26.47m-609.302-39.38c-4.38 6.73-9.21 13.01-14.54 18.79-18 19.58-41.6 33.45-72.39 39.99l-17.03-14.83-.01-.01-11.83-10.36c-4.65-3.97-7.44-9.51-8.1-15.26-.63-5.57.73-11.34 4.34-16.04 7.64-9.95 20.11-21.52 35.5-31.98.14-.1.29-.2.44-.3 11.49-7.76 22.96-13.81 33.07-17.82 3.62-1.43 7.06-2.61 10.28-3.51 7.49-2.09 15.23.07 20.81 4.95 3.06 2.67 5.48 6.15 6.84 10.2l5.21 14.85zm311.87-15.54c-.03.57-.1 1.14-.19 1.7-.17 1.07-.44 2.12-.82 3.15l-21.61 59.46-4.68 12.85-.21.59c-.7 5.65-16.19 8.39-34.59 6.11-18.41-2.27-32.76-8.7-32.06-14.35l-1.46-14.2-6.5-62.96c-.27-2.63.07-5.25.93-7.64 1.75-4.92 5.67-8.89 10.95-10.18 9.98-2.44 24.84-2.94 41.16-.93l1.19.15c16.33 2.02 30.61 6.13 39.7 10.92 5.66 2.98 8.59 9.13 8.19 15.33"
         />
         <path
           fill="none"
           stroke="#263238"
-          stroke-linejoin="round"
-          stroke-width="10"
+          strokeLinejoin="round"
+          strokeWidth="10"
           d="M82.85 302.827a145 145 0 0 0 19.26-7.416 145.5 145.5 0 0 0 29.762-18.673l17.914 13.17-6.902-22.065 8.015-9.042"
         />
         <path
@@ -400,17 +400,17 @@ export const TimecodeToolboxLogo: FC<SVGProps<SVGSVGElement>> = (props) => (
         <path
           fill="none"
           stroke="#263238"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-          stroke-width="20"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          strokeWidth="20"
           d="M106.364 804.79h656.2l5.24-28.03 33.23 28.03 17.22 14.52v41.34H50.674v-41.34l17.22-14.52 33.23-28.03z"
         />
         <path
           fill="none"
           stroke="#263238"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-          stroke-width="20"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          strokeWidth="20"
           d="M697.043 769.49H171.804c0-13.012-10.548-23.56-23.56-23.56v-90.31c13.012 0 23.56-10.547 23.56-23.559h525.239c0 13.012 10.548 23.56 23.56 23.56v90.309c-13.012 0-23.56 10.548-23.56 23.56"
         />
         <ellipse
@@ -432,9 +432,9 @@ export const TimecodeToolboxLogo: FC<SVGProps<SVGSVGElement>> = (props) => (
         <path
           fill="#e2c7b5"
           stroke="#263238"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-          stroke-width="20"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          strokeWidth="20"
           d="M794.13 325.32c-3.63 9.65-13.4 16.14-26.18 18.88-12.65 2.72-28.35 1.8-44.24-3.37-11.94-3.89-22.63-9.38-31.46-15.81l10.07-34.67c2.12-7.31 8.93-12.42 18.27-14.74 9.41-2.33 21.33-1.81 33.45 2.14 14.27 4.65 25.93 12.39 33.19 21.1 7.2 8.62 10.04 18.13 6.9 26.47"
         />
       </g>
