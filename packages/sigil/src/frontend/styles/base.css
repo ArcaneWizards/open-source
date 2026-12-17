@@ -274,7 +274,17 @@
   );
 }
 
+@utility sigil-control-button-span-inner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  white-space: nowrap;
+  gap: calc(var(--arcane-spacing) / 1.5);
+}
+
 @utility sigil-control-button-span {
+  position: relative;
   flex-grow: 1;
   display: flex;
   align-items: center;
