@@ -53,7 +53,10 @@ export const ToolbarSegment = forwardRef<HTMLDivElement, DivProps>(
     <div
       {...props}
       ref={ref}
-      className={cn('flex grow basis-0 items-center', className)}
+      className={cn(
+        `flex grow basis-0 items-center gap-sigil-toolbar-gap self-stretch`,
+        className,
+      )}
     />
   ),
 );

@@ -4,6 +4,7 @@ import {
   forwardRef,
   useCallback,
   useRef,
+  useState,
   type ReactNode,
 } from 'react';
 import { cn } from '@arcanejs/toolkit-frontend/util';
@@ -16,6 +17,7 @@ import {
   type PressableOnClickListener,
 } from '../input';
 import { clsControlPosition, type ControlPosition } from './utils';
+import { Spinner } from '../spinner';
 
 export type ControlButtonVariant =
   | 'standard'
@@ -31,16 +33,21 @@ export type ControlButtonVariant =
 export type ControlButtonProps = Omit<
   ComponentPropsWithoutRef<'button'>,
   'children' | 'onClick' | 'title'
-> & {
-  onClick: PressableOnClickListener;
-  variant: ControlButtonVariant;
-  active?: boolean;
-  title?: ReactNode;
-  tooltipSide?: TooltipProps['side'];
-  position?: ControlPosition;
-  primary?: boolean;
-  destructive?: boolean;
-} & (
+> &
+  Pick<
+    ControlButtonFrameProps,
+    | 'variant'
+    | 'active'
+    | 'touching'
+    | 'title'
+    | 'tooltipSide'
+    | 'position'
+    | 'primary'
+    | 'destructive'
+    | 'loading'
+  > & {
+    onClick: PressableOnClickListener;
+  } & (
     | { children: ReactNode; icon?: string }
     | { children?: undefined; icon: string }
   );
@@ -59,6 +66,8 @@ type ControlButtonFrameProps = Omit<
   position?: ControlPosition;
   primary?: boolean;
   destructive?: boolean;
+  iconOnly?: boolean;
+  loading?: boolean;
 };
 
 export const clsControlButton = ({
@@ -69,6 +78,7 @@ export const clsControlButton = ({
   className,
   primary,
   destructive,
+  iconOnly,
 }: Pick<
   ControlButtonFrameProps,
   | 'variant'
@@ -78,6 +88,7 @@ export const clsControlButton = ({
   | 'className'
   | 'primary'
   | 'destructive'
+  | 'iconOnly'
 >) =>
   cn(
     `sigil-control-button`,
@@ -88,6 +99,10 @@ export const clsControlButton = ({
     cnd(variant === 'table-row', `sigil-control-button-variant-table-row`),
     cnd(variant === 'toolbar', `sigil-control-button-variant-toolbar`),
     cnd(variant === 'titlebar', `sigil-control-button-variant-titlebar`),
+    cnd(
+      iconOnly && (variant === 'toolbar' || variant === 'titlebar'),
+      `aspect-square`,
+    ),
     cnd(touching, `sigil-control-button-touching`),
     cnd(active, `sigil-control-button-active`),
     cnd(touching && active, `sigil-control-button-active-touching`),
@@ -116,6 +131,7 @@ const ControlButtonFrame = forwardRef<
       position,
       primary,
       destructive,
+      loading,
       ...props
     },
     ref,
@@ -125,7 +141,7 @@ const ControlButtonFrame = forwardRef<
         {...props}
         ref={ref}
         type={type ?? 'button'}
-        disabled={disabled}
+        disabled={disabled || loading}
         className={clsControlButton({
           variant,
           active,
@@ -134,6 +150,7 @@ const ControlButtonFrame = forwardRef<
           primary,
           destructive,
           className,
+          iconOnly: !children,
         })}
       >
         <span>
@@ -141,6 +158,7 @@ const ControlButtonFrame = forwardRef<
             <Icon
               icon={icon}
               className={cn(
+                cnd(loading, 'opacity-0'),
                 cnd(
                   children,
                   'text-sigil-control-icon',
@@ -149,7 +167,21 @@ const ControlButtonFrame = forwardRef<
               )}
             />
           )}
-          {children}
+          {children && (
+            <span
+              className={cn(
+                'sigil-control-button-span-inner',
+                cnd(loading, 'opacity-0'),
+              )}
+            >
+              {children}
+            </span>
+          )}
+          {loading && (
+            <span className="absolute inset-0 flex items-center justify-center">
+              <Spinner variant="ring" />
+            </span>
+          )}
         </span>
       </button>
     );
@@ -165,8 +197,26 @@ const ControlButtonFrame = forwardRef<
 ControlButtonFrame.displayName = 'ControlButtonFrame';
 
 export const ControlButton = forwardRef<HTMLButtonElement, ControlButtonProps>(
-  ({ onClick, disabled, ...props }, ref) => {
-    const { handlers, touching } = usePressable(onClick);
+  ({ onClick, disabled, loading, ...props }, ref) => {
+    const [promiseState, setPromiseState] = useState<
+      null | 'loading' | 'error'
+    >(null);
+
+    const doOnClick: PressableOnClickListener = useCallback(
+      (event) => {
+        const result = onClick(event);
+        if (result instanceof Promise) {
+          setPromiseState('loading');
+          result.then(
+            () => setPromiseState(null),
+            () => setPromiseState('error'),
+          );
+        }
+      },
+      [onClick],
+    );
+
+    const { handlers, touching } = usePressable(doOnClick);
 
     return (
       <ControlButtonFrame
@@ -174,6 +224,7 @@ export const ControlButton = forwardRef<HTMLButtonElement, ControlButtonProps>(
         ref={ref}
         disabled={disabled}
         touching={touching}
+        loading={loading ?? promiseState === 'loading'}
         {...(!disabled ? handlers : {})}
       />
     );
