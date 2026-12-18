@@ -411,24 +411,18 @@
 }
 
 @utility font-aladin {
-  font-family: 'SigilAladin', sans-serif;
+  font-family: var(--sigil-font-aladin);
   letter-spacing: 10%;
 }
 
 @utility font-outfit {
-  font-family: 'SigilOutfit', sans-serif;
+  font-family: var(--sigil-font-outfit);
   /* The 1 is more prominent for this number variant */
   font-variant-numeric: tabular-nums;
 }
 
 @utility font-mono {
-  font-family:
-    'SigilGoogleSansCode',
-    'SF Mono',
-    SF Mono,
-    SF Mono Regular,
-    'Liberation Mono',
-    monospace;
+  font-family: var(--sigil-font-mono);
   /* The 1 is more prominent for this number variant */
   font-variant-numeric: tabular-nums;
 }
@@ -438,4 +432,10 @@
   --sigil-control-font-size: 0.7rem;
   --sigil-control-icon-font-size: 1.14em;
   --sigil-control-icon-solo-font-size: 1.42em;
+
+  --sigil-font-aladin: 'SigilAladin', sans-serif;
+  --sigil-font-outfit: 'SigilOutfit', sans-serif;
+  --sigil-font-mono:
+    'SigilGoogleSansCode', 'SF Mono', SF Mono, SF Mono Regular,
+    'Liberation Mono', monospace;
 }
