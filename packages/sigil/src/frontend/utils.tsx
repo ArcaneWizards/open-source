@@ -1,5 +1,12 @@
 import { ApiContent } from '@arcanewizards/apis';
-import { FC, Fragment, useCallback } from 'react';
+import {
+  ComponentPropsWithoutRef,
+  createContext,
+  FC,
+  Fragment,
+  useCallback,
+  useState,
+} from 'react';
 import { useBrowserContext } from './browser-context';
 import { cn } from '@arcanejs/toolkit-frontend/util';
 import { cnd } from './styling';
@@ -158,4 +165,29 @@ export const apiContentToReact = (content: ApiContent): React.ReactNode => {
     default:
       return null;
   }
+};
+
+export const FloatingBoundaryContext = createContext<HTMLElement | null>(null);
+
+export type FloatingBoundaryProps = ComponentPropsWithoutRef<'div'>;
+
+/**
+ * A div that acts as the boundary for all sigil floating elements,
+ * used as the parent container for portals,
+ * and to decide positioning.
+ */
+export const FloatingBoundary: FC<FloatingBoundaryProps> = ({
+  children,
+  ...props
+}) => {
+  const [ref, setRef] = useState<HTMLDivElement | null>(null);
+  return (
+    <FloatingBoundaryContext.Provider
+      value={ref ? (ref as unknown as HTMLElement) : null}
+    >
+      <div ref={setRef} {...props}>
+        {children}
+      </div>
+    </FloatingBoundaryContext.Provider>
+  );
 };

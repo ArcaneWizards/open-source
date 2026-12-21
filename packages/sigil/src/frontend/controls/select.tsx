@@ -1,11 +1,12 @@
 import { Select } from 'radix-ui';
-import { ReactNode, useCallback } from 'react';
+import { ReactNode, useCallback, useContext } from 'react';
 import { cn } from '@arcanejs/toolkit-frontend/util';
 import { Icon } from '@arcanejs/toolkit-frontend/components/core';
 import { clsControlButton, ControlButtonVariant } from './buttons';
 import { cssHintColorVariables, SigilColor } from '../styling';
 import { ControlPosition } from './utils';
 import { TooltipWrapper } from '../tooltip';
+import { FloatingBoundaryContext } from '../utils';
 
 export type SelectOption<T> = {
   label: string;
@@ -52,6 +53,7 @@ export const ControlSelect = <
   triggerClassName: className,
 }: SelectProps<T, O>) => {
   const selectedOption = options.find((option) => option.value === value);
+  const boundary = useContext(FloatingBoundaryContext);
 
   const onValueChange = useCallback(
     (val: string) => {
@@ -94,38 +96,42 @@ export const ControlSelect = <
       disabled={disabled}
     >
       {tooltip ? <TooltipWrapper tooltip={tooltip}>{t}</TooltipWrapper> : t}
-      <Select.Content
-        className={cn(
-          `
+      <Select.Portal container={boundary}>
+        <Select.Content
+          className={cn(
+            `
             z-sigil-select-content rounded-sigil-control border
             border-sigil-border bg-sigil-bg-dark shadow-sigil-box
           `,
-        )}
-      >
-        <Select.ScrollUpButton className="text-center">
-          <Icon icon="arrow_drop_up" />
-        </Select.ScrollUpButton>
-        <Select.Viewport className="p-1">
-          {options.map((o) => (
-            <Select.Item
-              className="
+          )}
+          collisionBoundary={boundary ? [boundary] : []}
+          collisionPadding={10}
+        >
+          <Select.ScrollUpButton className="text-center">
+            <Icon icon="arrow_drop_up" />
+          </Select.ScrollUpButton>
+          <Select.Viewport className="p-1">
+            {options.map((o) => (
+              <Select.Item
+                className="
                 mx-0 my-0.6 cursor-pointer rounded-[2px] px-1.5 py-0.6
                 outline-none
                 data-highlighted:bg-sigil-border
                 data-highlighted:text-sigil-foreground-highlight
                 data-[state='checked']:text-sigil-usage-hint-foreground
               "
-              key={o.value ?? NULL_VALUE}
-              value={o.value ?? NULL_VALUE}
-            >
-              <Select.ItemText>{option?.(o) ?? o.label}</Select.ItemText>
-            </Select.Item>
-          ))}
-        </Select.Viewport>
-        <Select.ScrollDownButton className="text-center">
-          <Icon icon="arrow_drop_down" />
-        </Select.ScrollDownButton>
-      </Select.Content>
+                key={o.value ?? NULL_VALUE}
+                value={o.value ?? NULL_VALUE}
+              >
+                <Select.ItemText>{option?.(o) ?? o.label}</Select.ItemText>
+              </Select.Item>
+            ))}
+          </Select.Viewport>
+          <Select.ScrollDownButton className="text-center">
+            <Icon icon="arrow_drop_down" />
+          </Select.ScrollDownButton>
+        </Select.Content>
+      </Select.Portal>
     </Select.Root>
   );
 };
