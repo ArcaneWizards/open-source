@@ -2,15 +2,14 @@ import { Tooltip } from 'radix-ui';
 import {
   ComponentPropsWithoutRef,
   ElementRef,
-  createContext,
   FC,
   forwardRef,
   ReactNode,
   useContext,
-  useState,
 } from 'react';
 import { cn } from '@arcanejs/toolkit-frontend/util';
 import { KeyboardBinding, RegisteredBinding } from './input';
+import { FloatingBoundary, FloatingBoundaryContext } from './utils';
 
 const Content = forwardRef<
   ElementRef<typeof Tooltip.Content>,
@@ -48,25 +47,10 @@ const Arrow = forwardRef<
 
 Arrow.displayName = 'Arrow';
 
-const TooltipBoundaryContext = createContext<HTMLElement | null>(null);
-
-export type TooltipBoundaryProps = ComponentPropsWithoutRef<'div'>;
-
-export const TooltipBoundary: FC<TooltipBoundaryProps> = ({
-  children,
-  ...props
-}) => {
-  const [ref, setRef] = useState<HTMLDivElement | null>(null);
-  return (
-    <TooltipBoundaryContext.Provider
-      value={ref ? (ref as unknown as HTMLElement) : null}
-    >
-      <div ref={setRef} {...props}>
-        {children}
-      </div>
-    </TooltipBoundaryContext.Provider>
-  );
-};
+/**
+ * @deprecated - use {@link FloatingBoundary} instead.
+ */
+export const TooltipBoundary = FloatingBoundary;
 
 export type TooltipProps = {
   tooltip: string | ReactNode | null;
@@ -79,24 +63,26 @@ export const TooltipWrapper: FC<TooltipProps> = ({
   children,
   side = 'top',
 }) => {
-  const boundary = useContext(TooltipBoundaryContext);
+  const boundary = useContext(FloatingBoundaryContext);
   if (!tooltip) {
     return children;
   }
   return (
     <Tooltip.Root>
       <Tooltip.Trigger asChild>{children}</Tooltip.Trigger>
-      <Content
-        side={side}
-        align="center"
-        sideOffset={5}
-        alignOffset={0}
-        collisionBoundary={boundary ? [boundary] : []}
-        collisionPadding={10}
-      >
-        <Arrow />
-        {tooltip}
-      </Content>
+      <Tooltip.Portal container={boundary}>
+        <Content
+          side={side}
+          align="center"
+          sideOffset={5}
+          alignOffset={0}
+          collisionBoundary={boundary ? [boundary] : []}
+          collisionPadding={10}
+        >
+          <Arrow />
+          {tooltip}
+        </Content>
+      </Tooltip.Portal>
     </Tooltip.Root>
   );
 };
