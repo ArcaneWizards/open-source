@@ -1,5 +1,5 @@
 import { Select } from 'radix-ui';
-import { ReactNode, useCallback, useContext } from 'react';
+import { ComponentProps, ReactNode, useCallback, useContext } from 'react';
 import { cn } from '@arcanejs/toolkit-frontend/util';
 import { Icon } from '@arcanejs/toolkit-frontend/components/core';
 import { clsControlButton, ControlButtonVariant } from './buttons';
@@ -31,6 +31,7 @@ type SelectProps<T extends string | null, O extends SelectOption<T>> = {
   tooltip?: string;
   placeholder?: ReactNode;
   triggerClassName?: string;
+  contentPosition?: ComponentProps<typeof Select.Content>['position'];
 };
 
 const NULL_VALUE = '__null_value__';
@@ -51,6 +52,7 @@ export const ControlSelect = <
   tooltip,
   placeholder,
   triggerClassName: className,
+  contentPosition,
 }: SelectProps<T, O>) => {
   const selectedOption = options.find((option) => option.value === value);
   const boundary = useContext(FloatingBoundaryContext);
@@ -100,12 +102,14 @@ export const ControlSelect = <
         <Select.Content
           className={cn(
             `
-            z-sigil-select-content rounded-sigil-control border
-            border-sigil-border bg-sigil-bg-dark shadow-sigil-box
-          `,
+              z-sigil-select-content rounded-sigil-control border
+              border-sigil-border bg-sigil-bg-dark shadow-sigil-box
+            `,
           )}
           collisionBoundary={boundary ? [boundary] : []}
           collisionPadding={10}
+          position={contentPosition}
+          align="center"
         >
           <Select.ScrollUpButton className="text-center">
             <Icon icon="arrow_drop_up" />
@@ -114,12 +118,12 @@ export const ControlSelect = <
             {options.map((o) => (
               <Select.Item
                 className="
-                mx-0 my-0.6 cursor-pointer rounded-[2px] px-1.5 py-0.6
-                outline-none
-                data-highlighted:bg-sigil-border
-                data-highlighted:text-sigil-foreground-highlight
-                data-[state='checked']:text-sigil-usage-hint-foreground
-              "
+                  mx-0 my-0.6 cursor-pointer rounded-[2px] px-1.5 py-0.6
+                  outline-none
+                  data-highlighted:bg-sigil-border
+                  data-highlighted:text-sigil-foreground-highlight
+                  data-[state='checked']:text-sigil-usage-hint-foreground
+                "
                 key={o.value ?? NULL_VALUE}
                 value={o.value ?? NULL_VALUE}
               >
