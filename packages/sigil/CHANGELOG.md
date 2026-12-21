@@ -1,5 +1,16 @@
 # @arcanewizards/sigil
 
+## 0.8.2
+
+### Patch Changes
+
+- a623bba: Introduce contentPosition for Select component.
+- a623bba: Introduce FloatingBoundary
+
+  Rename and move TooltipBoundary to FloatingBoundary,
+  and also use this for Select components. Beyond this, use the boundary
+  as the parent component to portal to, avoiding a class of z-index issues.
+
 ## 0.8.1
 
 ### Patch Changes
